@@ -508,8 +508,10 @@ public class ModConfig {
         public boolean keyPressed(@NonNull KeyEvent keyEvent) {
             KeyMapping toggleKey = KeyMappings.getLightOverlayToggleKeyMapping();
             if (toggleKey.matches(keyEvent) && keyEvent.modifiers() == 0) {
-                OverlayHandler.toggle();
-                enableOverlayOption.requestSet(OverlayHandler.isActive());
+                if (!keyEvent.repeat()) {
+                    OverlayHandler.toggle();
+                    enableOverlayOption.requestSet(OverlayHandler.isActive());
+                }
                 return true;
             }
             return super.keyPressed(keyEvent);
