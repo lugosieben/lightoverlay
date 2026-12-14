@@ -1,3 +1,1 @@
-- Add "show night-only spawns" option
-- add Polish localization by @0x00ACAB
-- add Ukrainian localization by @Gambian-Mapper
+- Add an option to turn off "Overlay enabled/disabled" notifications

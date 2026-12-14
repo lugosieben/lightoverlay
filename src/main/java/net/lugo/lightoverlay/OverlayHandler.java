@@ -101,6 +101,8 @@ public class OverlayHandler {
     }
     public static void toggle() {
         setActive(!isActive);
+        if (!ModConfig.showToggleNotifications) return;
+
         if (isActive) {
             HudMessage.show(Component.translatable("text.light-overlay.message.toggle.on"), ChatFormatting.GREEN);
             return;

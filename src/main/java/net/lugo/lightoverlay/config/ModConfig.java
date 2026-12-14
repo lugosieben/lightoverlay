@@ -39,6 +39,7 @@ public class ModConfig {
         public static final boolean HIDE_WATER = true;
         public static final boolean SHOW_SPECIAL_SPAWNING_CONDITION_BLOCKS = false;
         public static final boolean SHOW_ON_FARMLAND = false;
+        public static final boolean SHOW_TOGGLE_NOTIFICATIONS = true;
         public static final boolean SHOW_WHEN_PAUSED = true;
         public static final boolean ENABLE_IRIS_FLICKER_FIX = true;
         public static final float IRIS_FLICKER_ANCHOR_DISTANCE = 64f;
@@ -101,6 +102,9 @@ public class ModConfig {
 
     @SerialEntry
     public static boolean showOnFarmland = Defaults.SHOW_ON_FARMLAND;
+
+    @SerialEntry
+    public static boolean showToggleNotifications = Defaults.SHOW_TOGGLE_NOTIFICATIONS;
 
     @SerialEntry
     public static boolean showWhenPaused = Defaults.SHOW_WHEN_PAUSED;
@@ -373,6 +377,15 @@ public class ModConfig {
                         .build())
                 .category(ConfigCategory.createBuilder()
                         .name(Component.translatable("text.light-overlay.config.category.misc"))
+                        .option(Option.<Boolean>createBuilder()
+                                .name(Component.translatable("text.light-overlay.config.option.show_toggle_notifications.name"))
+                                .description(OptionDescription.of(Component.translatable("text.light-overlay.config.option.show_toggle_notifications.description")))
+                                .binding(
+                                        Defaults.SHOW_TOGGLE_NOTIFICATIONS,
+                                        () -> showToggleNotifications,
+                                        newVal -> showToggleNotifications = newVal)
+                                .controller(TickBoxControllerBuilder::create)
+                                .build())
                         .option(Option.<Boolean>createBuilder()
                                 .name(Component.translatable("text.light-overlay.config.option.show_when_paused.name"))
                                 .description(OptionDescription.of(Component.translatable("text.light-overlay.config.option.show_when_paused.description")))
